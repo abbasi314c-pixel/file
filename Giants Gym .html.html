@@ -1,0 +1,355 @@
+
+		<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giants Gym</title>
+<style>
+html, body {
+    margin: 0;
+    height: 220vh;               
+    background-color: black;     
+}
+
+.container {
+    width: 100%;
+    height: 200vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+              
+}
+.box{
+width:93vw;
+height:30vh;
+
+border-radius:2%;
+color:white;
+background-color: rgba(20, 20, 21, 0.85);
+}
+
+
+.service{
+width:95vw;
+height:40vh;
+
+
+display:flex;
+}
+
+.fac{
+width:95vw;
+height:40vh;
+background-color: rgba(20, 20, 21, 0.85);
+border-radius:2%;
+margin-top:10vh;
+
+
+
+color:white
+
+
+}
+.sb{
+width:22vw;
+height:27vh;
+border-radius:1%;
+
+margin-right:1vw;
+margin-top:10vh;
+border-radius:5%;
+background-color: rgba(20, 20, 21, 0.85);
+color:white;
+}
+.mem{
+width:95vw;
+height:40vh;
+
+display:flex;
+flex-direction: row;
+}
+.sg{
+width:95vw;
+height:1vh;
+color:gold;
+display:flex;
+margin-top:1vh;
+
+}
+.mg{
+width:95vw;
+height:1vh;
+color:gold;
+display:flex;
+margin-top:1vh;
+
+}
+.fg{
+width:95vw;
+height:1vh;
+color:gold;
+display:flex;
+margin-top:1vh;
+
+}
+.mb{
+width:30vw;
+height:27vh;
+border-radius:1%;
+
+margin-right:1vw;
+margin-top:10vh;
+border-radius:5%;
+color:white;
+background-color: rgba(20, 20, 21, 0.85);
+}
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10vh;
+    background-color: rgba(0, 0, 0, 0.5); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+}
+.nav a {
+    margin: 0 20px;
+    text-decoration: none;
+    color: gold;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+.nav a:hover {
+    color: white;
+}
+
+.image-box img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 10px;
+    width: 95vw;
+    height: 50vw;
+}
+
+.btn-join {
+    background-color: #f2c200;
+    color: black;
+    font-weight: bold;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 60vh;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-join:hover {
+    background-color: #d4a600;
+}
+.btn-programs {
+    background-color: rgba(20, 20, 21, 0.85);
+    color: white;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+.modal {
+
+    display: none; 
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    width: 30vw;
+    height: auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    border: 3px solid gold;
+    border-radius: 10px;
+    color: gold;
+}
+.modal-content label {
+    display: block;
+    margin-top: 10px;
+}
+.modal-content input {
+    width: 90%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: none;
+}
+.modal-content button {
+    margin-top: 15px;
+    padding: 10px;
+    background: gold;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.close-btn {
+    float: right;
+    cursor: pointer;
+    font-size: 18px;
+    color: white;
+}
+.close-btn:hover {
+    color: red;
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Membership</a>
+    <a href="#">Service</a>
+</div>
+
+<div class="container">
+    <div class="image-box">
+        <img src="https://i.postimg.cc/L82BvGHZ/Lucid-Origin-CREATE-A-HIGHRESOLUTION-IMAGE-OF-A-LARGE-GYM-WITH-0.jpg">
+    
+        <div class="hero-content">
+            <button class="btn-join" id="openForm">Join Now</button>
+            <button class="btn-programs">See Programs</button>
+            <p>Certified trainers • Personalized plans</p>
+            <p>Strength zones • Cardio • Functional training</p>
+            <p>Flexible memberships • Nutrition support</p>
+         </div>
+            <div class="modal" id="joinModal">
+    <div class="modal-content">
+        <span class="close-btn" id="closeForm">&times;</span>
+        <h2>Join Giants Gym</h2>
+        <form>
+            <label>Name:</label>
+            <input type="text" required>
+            <label>Email:</label>
+            <input type="email" required>
+            <label>Password:</label>
+            <input type="password" required>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Open modal
+    document.getElementById("openForm").onclick = function() {
+        document.getElementById("joinModal").style.display = "flex";
+    }
+    // Close modal
+    document.getElementById("closeForm").onclick = function() {
+        document.getElementById("joinModal").style.display = "none";
+    }
+    // Close if clicking outside form
+    window.onclick = function(event) {
+        if (event.target == document.getElementById("joinModal")) {
+            document.getElementById("joinModal").style.display = "none";
+        }
+    }
+</script>
+    
+
+
+
+
+   <div class="row">
+        <div class="box">     <h1><font style="color:gold">Welcome to Giants Gym – Where Strength Meets Community</font></h1>
+        <p>
+            At Giants Gym, we believe that everyone has the potential to become a giant in their own life.
+            Our mission is to empower you to break barriers, surpass your goals, and discover the best
+            version of yourself. Whether you’re just starting your fitness journey or you’re a seasoned
+            athlete, Giants Gym is your home for growth, transformation, and lifelong wellness.
+        </p>
+        </div></div>
+        <div class="row">
+        <div class="sg"><h1>Service</h1></div>
+           
+    <div class="row">
+        <div class="service">           
+     <div class="sb"> <h3><font style="color:gold">Personal Training</font></h3>
+          <p>One-on-one coaching with certified trainers to build a plan that fits your goals.</p>
+  </div>
+                    <div class="sb">  <h3><font style="color:gold">Group Classes</font></h3>
+          <p>High-energy classes from HIIT and strength circuits to yoga and pilates.</p></div>
+                        <div class="sb"> <h3><font style="color:gold">Functional Training</font></h3>
+          <p>Improve mobility, stability, and real-world strength with functional workouts.</p></div>
+                            <div class="sb"><h3><font style="color:gold">Online Coaching</font></h3>
+          <p>Train from home with customized plans, video check-ins, and nutrition guidance.</p></div>
+
+</div>
+</div>
+      <div class="row">
+        <div class="mg"><h1>Membership</h1></div>
+            </div>
+
+<div class="row">
+<div class="mem">
+<div class="mb"> <h3><font style="color:gold">Basic</font></h3>
+          <p>Access during staffed hours · Free Wi‑Fi</p>
+          <p><strong>Perfect for:</strong> Casual gym-goers</p>
+</div>
+    <div class="mb">          <h3><font style="color:gold">Premium</font></h3>
+          <p>24/7 access · Group classes included</p>
+          <p><strong>Perfect for:</strong> Regular trainers</p>
+</div>
+        <div class="mb">          <h3><font style="color:gold">Elite</font></h3>
+          <p>All-access + personal training sessions · Nutrition check-ins</p>
+          <p><strong>Perfect for:</strong> Goal-focused athletes</p></div>
+</div>
+</div>
+<div class="row">
+        <div class="fg"><h1>Facilities</h1></div>
+            </div>
+
+
+    <div class="fac">
+<p>Our facility is designed to handle every type of workout, from heavy lifting to recovery.</p>
+      <ul class="facilities">
+        <li>Strength training zone with free weights & machines</li>
+        <li>Cardio area with treadmills, bikes, and rowers</li>
+        <li>Functional training rigs and turf</li>
+        <li>Yoga & group class studio</li>
+        <li>Locker rooms with showers</li>
+        <li>On-site nutrition counseling</li>
+      </ul>
+    </div>
+</div>
+
+</body>
+</html>
+
+
